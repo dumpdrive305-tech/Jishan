@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>আবেদন পত্র – বাবু</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;600;700&family=Noto+Sans+Bengali:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --cream: #f5f0e8;
+      --parchment: #ede6d6;
+      --ink: #1a1208;
+      --ink-light: #3b2f1e;
+      --gold: #b8973a;
+      --gold-light: #d4af5a;
+      --border: #c9b88a;
+      --red-seal: #8b2020;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background-color: #d4c9b0;
+      background-image:
+        repeating-linear-gradient(
+          0deg,
+          transparent,
+          transparent 28px,
+          rgba(180,160,110,0.15) 28px,
+          rgba(180,160,110,0.15) 29px
+        );
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+      font-family: 'Noto Sans Bengali', sans-serif;
+    }
+
+    .paper {
+      background: var(--cream);
+      background-image:
+        radial-gradient(ellipse at top left, #faf6ee 0%, transparent 60%),
+        radial-gradient(ellipse at bottom right, #ede4cc 0%, transparent 60%);
+      max-width: 720px;
+      width: 100%;
+      border-radius: 2px;
+      box-shadow:
+        0 2px 4px rgba(0,0,0,0.08),
+        0 8px 24px rgba(0,0,0,0.12),
+        0 20px 60px rgba(0,0,0,0.10),
+        inset 0 0 80px rgba(200,180,130,0.2);
+      position: relative;
+      overflow: hidden;
+      animation: unfold 0.8s cubic-bezier(0.23, 1, 0.32, 1) both;
+    }
+
+    @keyframes unfold {
+      from { opacity: 0; transform: translateY(30px) scale(0.97); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Top decorative border */
+    .top-border {
+      height: 8px;
+      background: linear-gradient(90deg, var(--gold), var(--gold-light), var(--gold));
+    }
+
+    /* Watermark */
+    .watermark {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(-25deg);
+      font-family: 'Noto Serif Bengali', serif;
+      font-size: 110px;
+      color: rgba(184, 151, 58, 0.06);
+      white-space: nowrap;
+      pointer-events: none;
+      user-select: none;
+      letter-spacing: 8px;
+    }
+
+    .content {
+      padding: 50px 60px 60px;
+      position: relative;
+    }
+
+    /* Header section */
+    .header {
+      text-align: center;
+      margin-bottom: 36px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+    }
+
+    .header::after {
+      content: '❧';
+      position: absolute;
+      bottom: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--cream);
+      padding: 0 10px;
+      color: var(--gold);
+      font-size: 20px;
+    }
+
+    .bismillah {
+      font-family: 'Noto Serif Bengali', serif;
+      font-size: 17px;
+      color: var(--gold);
+      letter-spacing: 2px;
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+
+    .doc-title {
+      font-family: 'Noto Serif Bengali', serif;
+      font-size: 26px;
+      color: var(--ink);
+      font-weight: 700;
+      line-height: 1.4;
+    }
+
+    .doc-subtitle {
+      font-size: 13px;
+      color: var(--ink-light);
+      margin-top: 6px;
+      opacity: 0.7;
+      letter-spacing: 1px;
+    }
+
+    /* Meta info */
+    .meta {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 30px;
+      font-size: 13.5px;
+      color: var(--ink-light);
+    }
+
+    .meta-item {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .meta-item span:first-child {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    /* Salutation */
+    .salutation {
+      font-family: 'Noto Serif Bengali', serif;
+      font-size: 15px;
+      color: var(--ink);
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    .recipient {
+      font-family: 'Noto Serif Bengali', serif;
+      font-size: 18px;
+      color: var(--ink);
+      font-weight: 700;
+      margin-bottom: 28px;
+      padding-left: 4px;
+      border-left: 3px solid var(--gold);
+      padding-left: 12px;
+    }
+
+    /* Body paragraphs */
+    .body-text {
+      font-size: 15.5px;
+      line-height: 2.2;
+      color: var(--ink-light);
+      margin-bottom: 20px;
+      text-align: justify;
+      font-family: 'Noto Serif Bengali', serif;
+    }
+
+    .body-text strong {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    /* Fine highlight box */
+    .highlight-box {
+      background: linear-gradient(135deg, rgba(184,151,58,0.08), rgba(184,151,58,0.04));
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--gold);
+      border-radius: 4px;
+      padding: 16px 20px;
+      margin: 24px 0;
+      font-family: 'Noto Serif Bengali', serif;
+      font-size: 15px;
+      color: var(--ink);
+      line-height: 2;
+    }
+
+    /* Closing */
+    .closing {
+      margin-top: 36px;
+      font-family: 'Noto Serif Bengali', serif;
+      font-size: 15px;
+      color: var(--ink-light);
+      line-height: 2;
+    }
+
+    /* Signature section */
+    .signature-section {
+      margin-top: 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+
+    .signature-left {
+      font-size: 13px;
+      color: var(--ink-light);
+      opacity: 0.6;
+    }
+
+    .signature-right {
+      text-align: right;
+    }
+
+    .sig-label {
+      font-size: 12px;
+      color: var(--gold);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 30px;
+    }
+
+    .sig-line {
+      width: 180px;
+      height: 1px;
+      background: var(--border);
+      margin-bottom: 6px;
+    }
+
+    .sig-name {
+      font-family: 'Noto Serif Bengali', serif;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .sig-detail {
+      font-size: 12px;
+      color: var(--ink-light);
+      opacity: 0.7;
+      margin-top: 3px;
+    }
+
+    /* Seal */
+    .seal {
+      position: absolute;
+      bottom: 55px;
+      left: 60px;
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      border: 2.5px solid var(--red-seal);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--red-seal);
+      font-size: 10px;
+      text-align: center;
+      line-height: 1.5;
+      opacity: 0.45;
+      font-family: 'Noto Serif Bengali', serif;
+      transform: rotate(-12deg);
+      letter-spacing: 0.5px;
+    }
+
+    .seal::before {
+      content: '';
+      position: absolute;
+      inset: 3px;
+      border-radius: 50%;
+      border: 1px solid var(--red-seal);
+    }
+
+    /* Bottom border */
+    .bottom-border {
+      height: 8px;
+      background: linear-gradient(90deg, var(--gold), var(--gold-light), var(--gold));
+    }
+
+    /* Corner ornaments */
+    .corner {
+      position: absolute;
+      width: 40px;
+      height: 40px;
+      opacity: 0.25;
+    }
+    .corner-tl { top: 16px; left: 16px; border-top: 2px solid var(--gold); border-left: 2px solid var(--gold); }
+    .corner-tr { top: 16px; right: 16px; border-top: 2px solid var(--gold); border-right: 2px solid var(--gold); }
+    .corner-bl { bottom: 16px; left: 16px; border-bottom: 2px solid var(--gold); border-left: 2px solid var(--gold); }
+    .corner-br { bottom: 16px; right: 16px; border-bottom: 2px solid var(--gold); border-right: 2px solid var(--gold); }
+
+    /* Print button */
+    .print-btn {
+      display: block;
+      margin: 24px auto 0;
+      padding: 12px 32px;
+      background: var(--gold);
+      color: #fff;
+      border: none;
+      border-radius: 3px;
+      font-family: 'Noto Sans Bengali', sans-serif;
+      font-size: 14px;
+      cursor: pointer;
+      letter-spacing: 1px;
+      transition: background 0.2s;
+    }
+    .print-btn:hover { background: var(--gold-light); }
+
+    @media print {
+      body { background: white; padding: 0; }
+      .paper { box-shadow: none; }
+      .print-btn { display: none; }
+    }
+
+    @media (max-width: 600px) {
+      .content { padding: 32px 28px 40px; }
+      .doc-title { font-size: 20px; }
+      .meta { flex-direction: column; gap: 10px; }
+      .signature-section { flex-direction: column; align-items: flex-start; gap: 20px; }
+      .seal { bottom: auto; top: auto; position: relative; margin-top: 10px; }
+    }
+  </style>
+</head>
+<body>
+
+<div>
+  <div class="paper">
+    <div class="top-border"></div>
+
+    <div class="corner corner-tl"></div>
+    <div class="corner corner-tr"></div>
+    <div class="corner corner-bl"></div>
+    <div class="corner corner-br"></div>
+
+    <div class="watermark">আবেদন</div>
+
+    <div class="content">
+
+      <div class="header">
+        <div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</div>
+        <div class="doc-title">জরিমানা মাফের আবেদন পত্র</div>
+        <div class="doc-subtitle">Appeal for Fine Waiver · মেস মিটিং অনুপস্থিতি</div>
+      </div>
+
+      <div class="meta">
+        <div class="meta-item">
+          <span>প্রেরক</span>
+          <span>বাবু</span>
+        </div>
+        <div class="meta-item" style="text-align:right;">
+          <span>তারিখ</span>
+          <span id="today-date"></span>
+        </div>
+      </div>
+
+      <div class="salutation">আসসালামু আলাইকুম,</div>
+      <div class="recipient">জিশান ভাই</div>
+
+      <p class="body-text">
+        আশা করি আপনি ভালো আছেন। আমি বিনয়ের সাথে জানাতে চাই যে, গত রাত ১০টায় অনুষ্ঠিত জরুরি মেস মিটিংয়ে আমি উপস্থিত থাকতে পারিনি। বিষয়টি ইচ্ছাকৃত ছিল না।
+      </p>
+
+      <div class="highlight-box">
+        🏠 সেই সময় আমি <strong>বাড়িতে অবস্থান করছিলাম</strong> এবং কিছু <strong>পারিবারিক ও ব্যক্তিগত পরিস্থিতির</strong> কারণে মেসে ফিরে আসা সম্ভব হয়নি। পরিস্থিতি সম্পূর্ণ আমার নিয়ন্ত্রণের বাইরে ছিল।
+      </div>
+
+      <p class="body-text">
+        আমি সম্পূর্ণ বুঝতে পারছি যে মিটিংয়ে উপস্থিতি সবার জন্য গুরুত্বপূর্ণ এবং নিয়ম অনুযায়ী <strong>৩০০ টাকা জরিমানার বিধান</strong> রয়েছে। তবে অনিচ্ছাকৃত ও অনিবার্য পরিস্থিতির কারণে অনুপস্থিত থাকায়, আপনার কাছে আন্তরিকভাবে অনুরোধ করছি — এবারের মতো জরিমানাটি মাফ করে দিলে আমি সত্যিই কৃতজ্ঞ থাকব।
+      </p>
+
+      <p class="body-text">
+        ভবিষ্যতে এ ধরনের কোনো মিটিং বা কার্যক্রমে আমি সর্বদা উপস্থিত থাকার চেষ্টা করব, ইনশাআল্লাহ।
+      </p>
+
+      <div class="closing">
+        আপনার একান্ত অনুগত,
+      </div>
+
+      <div class="signature-section">
+
+        <div class="seal">মেস<br/>আবেদন<br/>পত্র</div>
+
+        <div class="signature-right">
+          <div class="sig-label">স্বাক্ষর</div>
+          <div class="sig-line"></div>
+          <div class="sig-name">বাবু</div>
+          <div class="sig-detail">মেস সদস্য</div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="bottom-border"></div>
+  </div>
+
+  <button class="print-btn" onclick="window.print()">🖨️ প্রিন্ট করুন</button>
+</div>
+
+<script>
+  const d = new Date();
+  const bn = ['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];
+  document.getElementById('today-date').textContent = `${d.getDate()} ${bn[d.getMonth()]}, ${d.getFullYear()}`;
+</script>
+
+</body>
+</html>
